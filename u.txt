@@ -1,0 +1,11 @@
+@bot.command()
+async def too_old(ctx):
+    await ctx.send(piclink["too_old"])
+
+@bot.command()
+async def oh_yeah(ctx):
+    await ctx.send(piclink["oh_yeah"])
+
+@bot.command()
+async def no(ctx):
+    await ctx.send(piclink["no"])

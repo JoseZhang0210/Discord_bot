@@ -1,9 +1,13 @@
 import discord
+import json
 from discord.ext import commands
-#命令前綴設定
+
 intents = discord.Intents.all()
 bot=commands.Bot(command_prefix=';')
 client = discord.Client(intents=intents)
+
+with open("piclink.json", "r", encoding="utf8") as jfile:
+    piclink=json.load(jfile)
 
 @bot.event
 async def on_ready():
@@ -13,5 +17,8 @@ async def on_ready():
 async def ping(ctx):
     await ctx.send(f"海螺延遲{round(bot.latency*1000)}(ms)")
 
+@bot.command()
+async def pic(ctx, picname):
+    await ctx.send(piclink[f"{picname}"])
 
 bot.run("NzY5ODMyNjkwNzczNjU1NTUy.X5UwkA.a7WjEfPOvupzMeDvJJOLLwVCEMI")
