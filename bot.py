@@ -3,7 +3,7 @@ import json
 from discord.ext import commands
 
 intents = discord.Intents.all()
-bot=commands.Bot(command_prefix=';')
+bot=commands.Bot(command_prefix='>')
 client = discord.Client(intents=intents)
 
 with open("piclink.json", "r", encoding="utf8") as jfile:
