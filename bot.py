@@ -28,4 +28,4 @@ async def n (ctx, numbers):
     await ctx.send(f"https://nhentai.net/g/{numbers}/")
 
 keep_alive.keep_alive()
-bot.run("NzY5ODMyNjkwNzczNjU1NTUy.X5UwkA.Z3d-PM7g2NMsi1OTY7PlYWDGsAI")
+bot.run("NzY5ODMyNjkwNzczNjU1NTUy.X5UwkA.WkNIXvd3xRu2lY_eifojCKl3GPw")
