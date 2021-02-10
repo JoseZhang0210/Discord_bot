@@ -21,4 +21,9 @@ async def ping(ctx):
 async def pic(ctx, picname):
     await ctx.send(piclink[f"{picname}"])
 
+@bot.command()
+async def n (ctx, numbers):
+    await ctx.message.delete()
+    await ctx.send(f"https://nhentai.net/g/{numbers}/")
+
 bot.run("NzY5ODMyNjkwNzczNjU1NTUy.X5UwkA.a7WjEfPOvupzMeDvJJOLLwVCEMI")
