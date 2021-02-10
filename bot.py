@@ -1,5 +1,6 @@
 import discord
 import json
+import keep_alive
 from discord.ext import commands
 
 intents = discord.Intents.all()
@@ -26,4 +27,5 @@ async def n (ctx, numbers):
     await ctx.message.delete()
     await ctx.send(f"https://nhentai.net/g/{numbers}/")
 
-bot.run("NzY5ODMyNjkwNzczNjU1NTUy.X5UwkA.a7WjEfPOvupzMeDvJJOLLwVCEMI")
+keep_alive.keep_alive()
+bot.run("NzY5ODMyNjkwNzczNjU1NTUy.X5UwkA.Z3d-PM7g2NMsi1OTY7PlYWDGsAI")
