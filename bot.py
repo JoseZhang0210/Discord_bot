@@ -22,8 +22,8 @@ async def ping(ctx):
 async def pic(ctx, picname):
     await ctx.send(piclink[f"{picname}"])
 
-@bot.command()
-async def n (ctx, numbers):
+@bot.command(aliases=["n"])
+async def nhentai (ctx, numbers):
     await ctx.message.delete()
     await ctx.send(f"https://nhentai.net/g/{numbers}/")
     await ctx.send(f"post by {ctx.author}")
