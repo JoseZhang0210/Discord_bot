@@ -1,10 +1,14 @@
 import discord
 from discord.ext import commands
 import os
+import json
 import keep_alive
 
+with open("setting.json", "r", encoding="utf8") as jfile:
+    settings=json.load(jfile)
+
 intents = discord.Intents.all()
-bot=commands.Bot(command_prefix=';')
+bot=commands.Bot(command_prefix=settings["PREFIX"])
 client = discord.Client(intents=intents)
 
 @bot.event
@@ -32,4 +36,4 @@ for filename in os.listdir("./cmds"):
 
 if __name__ == "__main__":
 #    keep_alive.keep_alive()
-    bot.run("ODA5MDUwODEwNTA3MzI5NTY3.YCPdSA.K1ryfEyaNb46tWsATB4yi0pqCA0")
+    bot.run(settings["TOKEN"])
