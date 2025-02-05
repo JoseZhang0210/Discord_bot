@@ -8,7 +8,9 @@ with open("setting.json", "r", encoding="utf8") as jfile:
     settings=json.load(jfile)
 
 intents = discord.Intents.all()
-bot=commands.Bot(command_prefix=settings["PREFIX"])
+
+bot=commands.Bot(command_prefix=';')
+
 client = discord.Client(intents=intents)
 
 @bot.event
@@ -24,6 +26,7 @@ async def load(ctx, extension):
 async def unload(ctx, extension):
     bot.unload_extension(f"cmds.{extension}")
     await ctx.send(f"Un - Loaded {extension} done.")
+
 
 @bot.command()
 async def reload(ctx, extension):
