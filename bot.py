@@ -1,32 +1,42 @@
 import discord
+from discord.ext import commands
+import os
 import json
 import keep_alive
-from discord.ext import commands
+
+with open("setting.json", "r", encoding="utf8") as jfile:
+    settings=json.load(jfile)
 
 intents = discord.Intents.all()
-bot=commands.Bot(command_prefix=';')
-client = discord.Client(intents=intents)
 
-with open("piclink.json", "r", encoding="utf8") as jfile:
-    piclink=json.load(jfile)
+bot=commands.Bot(command_prefix=';')
+
+client = discord.Client(intents=intents)
 
 @bot.event
 async def on_ready():
     print(">>Bot is online <<")
 
 @bot.command()
-async def ping(ctx):
-    await ctx.send(f"海螺延遲{round(bot.latency*1000)}(ms)")
+async def load(ctx, extension):
+    bot.load_extension(f"cmds.{extension}")
+    await ctx.send(f"Loaded {extension} done.")
 
 @bot.command()
-async def pic(ctx, picname):
-    await ctx.send(piclink[f"{picname}"])
+async def unload(ctx, extension):
+    bot.unload_extension(f"cmds.{extension}")
+    await ctx.send(f"Un - Loaded {extension} done.")
 
-@bot.command(aliases=["n"])
-async def nhentai (ctx, numbers):
-    await ctx.message.delete()
-    await ctx.send(f"https://nhentai.net/g/{numbers}/")
-    await ctx.send(f"post by {ctx.author}")
 
-#keep_alive.keep_alive()
-bot.run("NzY5ODMyNjkwNzczNjU1NTUy.X5UwkA.WkNIXvd3xRu2lY_eifojCKl3GPw")
+@bot.command()
+async def reload(ctx, extension):
+    bot.reload_extension(f"cmds.{extension}")
+    await ctx.send(f"Re - Loaded {extension} done.")
+
+for filename in os.listdir("./cmds"):
+    if filename.endswith(".py"):
+        bot.load_extension(f"cmds.{filename[:-3]}")
+
+if __name__ == "__main__":
+#    keep_alive.keep_alive()
+    bot.run(settings["TOKEN"])
