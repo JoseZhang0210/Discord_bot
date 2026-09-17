@@ -49,32 +49,38 @@ class MusicCog(commands.Cog):
         voice_client.play(discord.FFmpegPCMAudio(url2, **FFMPEG_OPTIONS))
         await interaction.response.send_message(f"正在播放: {info['title']}")
 
+    async def _handle_voice_action(
+        self,
+        interaction: discord.Interaction,
+        check_attr: str,
+        action_name: str,
+        success_msg: str,
+        failure_msg: str
+    ):
+        voice_client = interaction.guild.voice_client
+        if voice_client and getattr(voice_client, check_attr)():
+            getattr(voice_client, action_name)()
+            await interaction.response.send_message(success_msg)
+        else:
+            await interaction.response.send_message(failure_msg)
+
     @discord.app_commands.command(name="pause", description="暫停播放")
     async def pause(self, interaction: discord.Interaction):
-        voice_client = interaction.guild.voice_client
-        if voice_client and voice_client.is_playing():
-            voice_client.pause()
-            await interaction.response.send_message("音樂已暫停。")
-        else:
-            await interaction.response.send_message("目前沒有播放中的音樂。")
+        await self._handle_voice_action(
+            interaction, "is_playing", "pause", "音樂已暫停。", "目前沒有播放中的音樂。"
+        )
 
     @discord.app_commands.command(name="resume", description="恢復播放")
     async def resume(self, interaction: discord.Interaction):
-        voice_client = interaction.guild.voice_client
-        if voice_client and voice_client.is_paused():
-            voice_client.resume()
-            await interaction.response.send_message("音樂已恢復播放。")
-        else:
-            await interaction.response.send_message("目前沒有暫停的音樂。")
+        await self._handle_voice_action(
+            interaction, "is_paused", "resume", "音樂已恢復播放。", "目前沒有暫停的音樂。"
+        )
 
     @discord.app_commands.command(name="stop", description="停止播放")
     async def stop(self, interaction: discord.Interaction):
-        voice_client = interaction.guild.voice_client
-        if voice_client and voice_client.is_playing():
-            voice_client.stop()
-            await interaction.response.send_message("音樂已停止。")
-        else:
-            await interaction.response.send_message("目前沒有播放中的音樂。")
+        await self._handle_voice_action(
+            interaction, "is_playing", "stop", "音樂已停止。", "目前沒有播放中的音樂。"
+        )
 
 async def setup(bot):
     await bot.add_cog(MusicCog(bot))

@@ -18,23 +18,30 @@ async def on_ready():
     print(f"目前登入身份 --> {bot.user}")
     print(f"載入 {len(bot.tree.get_commands())} 個斜線指令")
 
+async def _manage_extension(interaction: discord.Interaction, extension: str, action: str):
+    method = getattr(bot, f"{action}_extension")
+    await method(f"cogs.{extension}")
+    labels = {
+        "load": "Loaded",
+        "unload": "UnLoaded",
+        "reload": "ReLoaded"
+    }
+    await interaction.response.send_message(f"{labels[action]} {extension} done.")
+
 # 載入指令程式檔案
 @bot.tree.command(name="load", description="載入指令檔案")
 async def load(interaction: discord.Interaction, extension: str):
-    await bot.load_extension(f"cogs.{extension}")
-    await interaction.response.send_message(f"Loaded {extension} done.")
+    await _manage_extension(interaction, extension, "load")
 
 # 卸載指令檔案
 @bot.tree.command(name="unload", description="卸載指令檔案")
 async def unload(interaction: discord.Interaction, extension: str):
-    await bot.unload_extension(f"cogs.{extension}")
-    await interaction.response.send_message(f"UnLoaded {extension} done.")
+    await _manage_extension(interaction, extension, "unload")
 
 # 重新載入程式檔案
 @bot.tree.command(name="reload", description="重新載入指令檔案")
 async def reload(interaction: discord.Interaction, extension: str):
-    await bot.reload_extension(f"cogs.{extension}")
-    await interaction.response.send_message(f"ReLoaded {extension} done.")
+    await _manage_extension(interaction, extension, "reload")
 
 # 一開始bot開機需載入全部程式檔案
 async def load_extensions():
